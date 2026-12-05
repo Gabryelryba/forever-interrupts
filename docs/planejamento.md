@@ -7,7 +7,7 @@
 
 | Item | Valor |
 |---|---|
-| Repositório | `forever-interrupts` (local por enquanto; criar no GitHub é o card `H1.1.1`, com confirmação antes) |
+| Repositório | [`Gabryelryba/forever-interrupts`](https://github.com/Gabryelryba/forever-interrupts) (GitHub, **público**, criado em 2026-12-05) |
 | Nome do addon | Forever Interrupts (pasta `ForeverInterrupts`), comando `/fint`. Nome provisório, fácil de trocar antes do `H1.1.2` |
 | Cliente | WoW Forever, `## Interface: 16001`, Lua 5.1 |
 | Pasta de AddOns | `C:\Games\World of Warcraft\_forever_\Interface\AddOns` (junction para o repositório, como no Endgame BiS) |
@@ -25,8 +25,8 @@ Coluna **Jogo**: validação dentro do WoW Forever pelo checklist `docs/validaca
 
 | ID | Sub-tarefa | Status | PR | Jogo |
 |---|---|---|---|---|
-| `H1.1.1` – `H1.1.4` | Repositório, esqueleto, testes e link | ⬜ | | ⏳ |
-| `H1.2.1` – `H1.2.2` | Sonda da API de casts (`/fint probe`) | ⬜ | | ⏳ |
+| `H1.1.1` – `H1.1.4` | Repositório, esqueleto, testes e link | 🔍 | branch `feature/h1-fundacao` enviada, sem PR | ⏳ |
+| `H1.2.1` – `H1.2.2` | Sonda da API de casts (`/fint probe`) | 🔍 | branch `feature/h1-fundacao` | ⏳ rodar a sonda em combate |
 | `H2.1.1` – `H2.1.4` | Rastreador de casts por unit token | ⬜ | | ⏳ |
 | `H2.2.1` – `H2.2.2` | Reserva pelo combat log | ⬜ | | ⏳ |
 | `H3.1.1` – `H3.1.4` | Grade de quadrados estilo Decursive | ⬜ | | ⏳ |
@@ -108,29 +108,33 @@ E1 Fundação ─► H1.2 Sonda da API ─► E2 Rastreador de casts ─► E3 G
 
 ### H1.1 — Repositório e esqueleto do addon
 
-1. ⬜ `H1.1.1` **[Repo] Criar o repositório no GitHub**
+1. 🔍 `H1.1.1` **[Repo] Criar o repositório no GitHub**
    - Pasta local `forever-interrupts` já existe com este planejamento. `git init`, `README.md` curto, `LICENSE` (MIT), `.gitignore`, `.gitattributes`, `.editorconfig`.
    - Mesma proteção contra coautoria do Endgame BiS: `.claude/settings.json` com `attribution` vazio e hook `.githooks/commit-msg`.
    - Criar no GitHub (`gh repo create`, público ou privado a decidir) **só com confirmação do usuário**.
    - **Aceite:** `main` com o commit inicial; nenhum arquivo do Decursive.
-2. ⬜ `H1.1.2` **[Addon] Esqueleto: `.toc`, namespace, eventos e SavedVariables**
+   - **Notas de execução:** `git init` local com `main` e o hook ativado (`core.hooksPath`). Repositório criado no GitHub com `gh repo create --public --source=.` depois da confirmação do usuário; `main` e `feature/h1-fundacao` enviadas. A H1 inteira está nessa branch, um commit por história.
+2. 🔍 `H1.1.2` **[Addon] Esqueleto: `.toc`, namespace, eventos e SavedVariables**
    - `ForeverInterrupts/ForeverInterrupts.toc`: `Interface: 16001`, `SavedVariables: ForeverInterruptsDB`, `SavedVariablesPerCharacter: ForeverInterruptsChar`.
    - `Core.lua`: `ns.Print`, barramento `ns.On/Off/Fire`, `ns.RegisterEvent` tolerante a evento desconhecido, defaults no `ADDON_LOADED`, log de depuração em SavedVariables (`/fint log on|off|show|clear`, mesmo desenho do Endgame BiS).
    - `Commands.lua`: `/fint` (abre/fecha a grade), `/fint lock`, `/fint reset`.
    - **Aceite:** carrega sem erro com `scriptErrors 1` e imprime a versão no login.
-3. ⬜ `H1.1.3` **[Repo] Testes fora do jogo**
+   - **Notas de execução:** `/fint lock` e `/fint reset` ficaram para o `H3.1.1`, porque ainda não há grade para travar ou reposicionar. `/fint` sem subcomando mostra a ajuda até lá. O Core ganhou `ns.InCombat()` e `ns.Join(...)` (retornos em texto, usado pela sonda).
+3. 🔍 `H1.1.3` **[Repo] Testes fora do jogo**
    - `tests/run.lua`, `tests/wow_stubs.lua` (widgets falsos, eventos, `InCombatLockdown` controlável, `UnitCastingInfo` e `UnitChannelInfo` falsos por token), script `tests/run.sh` para o WSL.
    - **Aceite:** um teste de carga do addon passa; `luac -p` em todos os arquivos.
-4. ⬜ `H1.1.4` **[Repo] Script de link para teste local**
+   - **Notas de execução:** os stubs carregam os arquivos na ordem do `.toc`, simulam unidades por token (`opts.units`), o combat log (`state.cleu`), `InCombatLockdown` (`state.combat`) e o relógio com `OnUpdate` (`stubs.Advance`). 17 testes (8 do Core, 9 da sonda).
+4. 🔍 `H1.1.4` **[Repo] Script de link para teste local**
    - `tools/link-addon.ps1` cria a junction em `AddOns\ForeverInterrupts`, recusando se já houver uma pasta real.
    - **Aceite:** `/reload` reflete o repositório.
 
 ### H1.2 — Sonda da API de casts
 
-1. ⬜ `H1.2.1` **[Addon] Comando `/fint probe`**
+1. 🔍 `H1.2.1` **[Addon] Comando `/fint probe`**
    - Liga por 60 s um registro no log de: `UNIT_SPELLCAST_START/CHANNEL_START/STOP/INTERRUPTED` com o token recebido; o retorno completo de `UnitCastingInfo`/`UnitChannelInfo` para `target` e cada `nameplateN` (inclusive a posição de `notInterruptible`); `NAME_PLATE_UNIT_ADDED/REMOVED`; `COMBAT_LOG_EVENT_UNFILTERED` com `SPELL_CAST_START`; e se existem `UnitThreatSituation`, `C_NamePlate.GetNamePlates`, `IsSpellInRange`, `GetSpellCooldown`/`C_Spell`.
    - No fim, imprime um resumo: "casts de mobs por unit token: sim/não; notInterruptible: sim/não; placas: N".
    - **Aceite:** o resumo aparece no chat e o detalhe fica no SavedVariables.
+   - **Notas de execução:** `/fint probe [segundos]` (padrão 60, de 5 a 600), `/fint probe stop` e `/fint probe show`. Além dos eventos, a sonda lê `UnitCastingInfo`/`UnitChannelInfo` a cada 0,2 s em `target`, `focus`, `mouseover` e `nameplate1..40`, para pegar casts mesmo se os eventos não chegarem. Guarda até 200 amostras e o resumo em `ForeverInterruptsDB.probe`; com `/fint log on`, as amostras também vão para o log. O resumo termina com um veredito: unit token, combat log ou "repita contra um caster".
 2. ⬜ `H1.2.2` **[Repo] Registrar o resultado e decidir a fonte**
    - Rodar a sonda em combate contra mobs que castam (ex.: casters de Stratholme/Scholomance ou qualquer humanoide caster). Anotar o resultado em "Ajustes da revisão em jogo" deste arquivo e marcar a decisão 7 como confirmada ou trocada.
    - **Aceite:** decisão registrada; H2.2 marcado como necessário ou opcional.

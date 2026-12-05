@@ -1,0 +1,14 @@
+## Interface: 16001
+## Title: Forever Interrupts
+## Notes: Shows the casts of the mobs you are fighting in a Decursive-style grid. Click a mob to interrupt it.
+## Author: Gabryelryba
+## Version: 0.1.0
+## X-License: MIT
+## X-Website: https://github.com/Gabryelryba/forever-interrupts
+## SavedVariables: ForeverInterruptsDB
+## SavedVariablesPerCharacter: ForeverInterruptsChar
+## IconTexture: Interface\Icons\Ability_Kick
+
+Core.lua
+Commands.lua
+Probe.lua

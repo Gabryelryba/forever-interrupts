@@ -4,6 +4,7 @@
 ## Author: Gabryelryba
 ## Version: 0.1.0
 ## X-License: MIT
+## X-Website: https://github.com/Gabryelryba/forever-interrupts
 ## SavedVariables: ForeverInterruptsDB
 ## SavedVariablesPerCharacter: ForeverInterruptsChar
 ## IconTexture: Interface\Icons\Ability_Kick

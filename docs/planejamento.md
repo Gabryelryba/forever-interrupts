@@ -7,7 +7,7 @@
 
 | Item | Valor |
 |---|---|
-| Repositório | `forever-interrupts` (local por enquanto; criar no GitHub é o card `H1.1.1`, com confirmação antes) |
+| Repositório | [`Gabryelryba/forever-interrupts`](https://github.com/Gabryelryba/forever-interrupts) (GitHub, **público**, criado em 2026-12-05) |
 | Nome do addon | Forever Interrupts (pasta `ForeverInterrupts`), comando `/fint`. Nome provisório, fácil de trocar antes do `H1.1.2` |
 | Cliente | WoW Forever, `## Interface: 16001`, Lua 5.1 |
 | Pasta de AddOns | `C:\Games\World of Warcraft\_forever_\Interface\AddOns` (junction para o repositório, como no Endgame BiS) |
@@ -25,8 +25,8 @@ Coluna **Jogo**: validação dentro do WoW Forever pelo checklist `docs/validaca
 
 | ID | Sub-tarefa | Status | PR | Jogo |
 |---|---|---|---|---|
-| `H1.1.1` – `H1.1.4` | Repositório, esqueleto, testes e link | 🔍 | branch local `feature/h1-fundacao` (sem GitHub ainda) | ⏳ |
-| `H1.2.1` – `H1.2.2` | Sonda da API de casts (`/fint probe`) | 🔍 | branch local `feature/h1-fundacao` | ⏳ rodar a sonda em combate |
+| `H1.1.1` – `H1.1.4` | Repositório, esqueleto, testes e link | 🔍 | branch `feature/h1-fundacao` enviada, sem PR | ⏳ |
+| `H1.2.1` – `H1.2.2` | Sonda da API de casts (`/fint probe`) | 🔍 | branch `feature/h1-fundacao` | ⏳ rodar a sonda em combate |
 | `H2.1.1` – `H2.1.4` | Rastreador de casts por unit token | ⬜ | | ⏳ |
 | `H2.2.1` – `H2.2.2` | Reserva pelo combat log | ⬜ | | ⏳ |
 | `H3.1.1` – `H3.1.4` | Grade de quadrados estilo Decursive | ⬜ | | ⏳ |
@@ -113,7 +113,7 @@ E1 Fundação ─► H1.2 Sonda da API ─► E2 Rastreador de casts ─► E3 G
    - Mesma proteção contra coautoria do Endgame BiS: `.claude/settings.json` com `attribution` vazio e hook `.githooks/commit-msg`.
    - Criar no GitHub (`gh repo create`, público ou privado a decidir) **só com confirmação do usuário**.
    - **Aceite:** `main` com o commit inicial; nenhum arquivo do Decursive.
-   - **Notas de execução:** `git init` local com `main` e o hook ativado (`core.hooksPath`). O repositório no GitHub ainda não foi criado: espera confirmação do usuário. A história H1 inteira está na branch local `feature/h1-fundacao`, um commit por história, para virar PR quando o repositório existir.
+   - **Notas de execução:** `git init` local com `main` e o hook ativado (`core.hooksPath`). Repositório criado no GitHub com `gh repo create --public --source=.` depois da confirmação do usuário; `main` e `feature/h1-fundacao` enviadas. A H1 inteira está nessa branch, um commit por história.
 2. 🔍 `H1.1.2` **[Addon] Esqueleto: `.toc`, namespace, eventos e SavedVariables**
    - `ForeverInterrupts/ForeverInterrupts.toc`: `Interface: 16001`, `SavedVariables: ForeverInterruptsDB`, `SavedVariablesPerCharacter: ForeverInterruptsChar`.
    - `Core.lua`: `ns.Print`, barramento `ns.On/Off/Fire`, `ns.RegisterEvent` tolerante a evento desconhecido, defaults no `ADDON_LOADED`, log de depuração em SavedVariables (`/fint log on|off|show|clear`, mesmo desenho do Endgame BiS).

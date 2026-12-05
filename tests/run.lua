@@ -6,6 +6,7 @@ package.path = "./tests/?.lua;" .. package.path
 
 local TEST_FILES = {
     "tests/test_core.lua",
+    "tests/test_probe.lua",
 }
 
 local passed, failed = 0, 0
